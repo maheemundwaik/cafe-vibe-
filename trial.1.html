@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: #f4b400;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0 15px;
+      font-size: 18px;
+      transition: color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #f4b400;
+      transform: scale(1.1);
+    }
+
+    section {
+      display: none;
+      min-height: 100vh;
+      padding: 100px 50px 50px 50px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      position: relative;
+    }
+
+    section.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Hero Section */
+    #home {
+      background: url('mahee cafe logo.jpg') no-repeat center center/cover;
+      color: #fff;
+    }
+
+    #home::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    #home h2 {
+      font-size: 65px;
+      margin-bottom: 15px;
+      text-shadow: 3px 3px 8px #000;
+    }
+
+    #greeting {
+      font-size: 28px;
+      font-weight: bold;
+      color: #f4b400;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    .tagline {
+      font-size: 24px;
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #f4b400;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f4b400, #d99a00);
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #f4b400;
+    }
+
+    /* Menu Section */
+    #menu {
+      background: #1a1a1a;
+    }
+
+    #menu h2 {
+      font-size: 45px;
+      margin-bottom: 40px;
+      color: #f4b400;
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(244, 180, 0, 0.7);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .menu-item h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      color: #f4b400;
+    }
+
+    .menu-item p {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #ddd;
+    }
+
+    /* About Section */
+    #about {
+      background: #141414;
+    }
+
+    #about h2 {
+      color: #f4b400;
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    #about p {
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #ddd;
+    }
+
+    /* Gallery Section */
+    #gallery {
+      background: #1a1a1a;
+    }
+
+    #gallery h2 {
+      color: #f4b400;
+      font-size: 45px;
+      margin-bottom: 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(244, 180, 0, 0.7);
+    }
+
+    /* Contact Section */
+    #contact {
+      background: #141414;
+    }
+
+    #contact h2 {
+      color: #f4b400;
+      font-size: 45px;
+      margin-bottom: 30px;
+    }
+
+    #contact p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #ddd;
+    }
+
+    /* Address Block in Contact */
+    .address-block {
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-block;
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-top: 25px;
+      box-shadow: 0 0 15px rgba(244, 180, 0, 0.4);
+      color: #eee;
+      text-align: left;
+      max-width: 400px;
+    }
+
+    .address-block h3 {
+      color: #f4b400;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .address-block p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #ddd;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.85);
+      text-align: center;
+      padding: 20px;
+      color: #bbb;
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 24px; }
+      nav a { font-size: 16px; margin: 0 10px; }
+      #home h2 { font-size: 42px; }
+      .tagline { font-size: 18px; }
+      .address-block { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>☕ Café Vibe</h1>
+    <nav>
+      <a onclick="showSection('home')">Home</a>
+      <a onclick="showSection('menu')">Menu</a>
+      <a onclick="showSection('about')">About</a>
+      <a onclick="showSection('gallery')">Gallery</a>
+      <a onclick="showSection('contact')">Contact</a>
+<a onclick="showSection('register')">Register</a>
+
+
+
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="active">
+    <div id="greeting"></div>
+    <h2>Welcome to Café Vibe</h2>
+    <p class="tagline">Brewing Happiness Since 2023</p>
+    <p>Your perfect place to relax, sip coffee, and enjoy cozy vibes. Taste the finest brews with a warm atmosphere. “Café Vibes” is a cozy spot where every cup is brewed with love.</p>
+    <button class="btn" onclick="showSection('menu')">☕ Explore Menu</button>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="beverage.jpg" alt="Beverages">
+        <h3>Beverages</h3>
+        <p>Refreshing iced coffee, smoothies, cold brews and more to chill your day.</p>
+      </div>
+      <div class="menu-item">
+        <img src="snacks.jpg" alt="Snacks">
+        <h3>Snacks</h3>
+        <p>Delicious pastries, sandwiches, and light bites to go with your coffee.</p>
+      </div>
+      <div class="menu-item">
+        <img src="hot drinks.jpg" alt="Hot Drinks">
+        <h3>Hot Drinks</h3>
+        <p>Enjoy cappuccinos, lattes, and freshly brewed hot coffee with rich aroma.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p><b>At Café Vibe, we believe coffee is more than a drink — it's a feeling. Our café blends comfort, creativity, and community to give you a cozy escape from your busy day. Whether you're here to work, laugh, or relax, every cup is brewed with love and good vibes. “Café Vibes” is a cozy spot where every cup is brewed with love. Enjoy freshly made coffees, delicious pastries, and a warm, inviting atmosphere. Perfect for relaxing, catching up with friends, or simply savoring a quiet moment.</b></p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <h2>Our Gallery</h2>
+    <div class="gallery-grid">
+      <img src="gallary 1.jpg" alt="Cafe interior">
+      <img src="gallary 2.jpg" alt="Coffee art">
+      <img src="gallary 3.jpg" alt="Outdoor seating">
+      <img src="gallary 4.jpg" alt="Evening lights">
+      <img src="gallary 5.jpg" alt="Cafe vibes">
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 +91 8308330829 <br> ✉️ cafevibes@gmail.com</p>
+
+    <div class="address-block">
+      <h3>📍 Visit Us</h3>
+      <p>
+        Café Vibe<br>
+        Backside of Dmart,Sai Nagar <br>
+        Amravati, Maharashtra - 444607<br>
+        India
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Café Vibe | Designed with ❤️ by Mahee</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function setGreeting() {
+      const hour = new Date().getHours();
+      let greeting = "";
+      if (hour >= 5 && hour < 12) greeting = "☀️ Good Morning!";
+      else if (hour >= 12 && hour < 17) greeting = "🌤️ Good Afternoon!";
+      else if (hour >= 17 && hour < 21) greeting = "🌇 Good Evening!";
+      else greeting = "🌙 Good Night!";
+      document.getElementById("greeting").textContent = greeting;
+    }
+
+    setGreeting();
+
+  </script>
+
+</body>
+</html>

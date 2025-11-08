@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snacks | Café Vibe</title>
+<style>
+  body { background:#111; color:#fff; font-family:'Segoe UI',sans-serif; margin:0; }
+  header, footer { background: rgba(0,0,0,0.8); padding:20px 60px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { color:#f4b400; font-size:28px; }
+  nav a { color:#fff; margin:0 10px; text-decoration:none; font-size:18px; }
+  nav a:hover { color:#f4b400; }
+  section { padding:100px 50px; text-align:center; }
+  h2 { color:#f4b400; font-size:45px; margin-bottom:20px; }
+  .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+  .item { background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; }
+  .item img { width:100%; border-radius:10px; height:180px; object-fit:cover; }
+  .item h3 { color:#f4b400; margin:10px 0; }
+  footer { text-align:center; color:#bbb; font-size:14px; }
+  a.back { color:#f4b400; text-decoration:none; display:inline-block; margin-top:25px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>☕ Café Vibe</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="beverages.html">Beverages</a>
+    <a href="hotdrinks.html">Hot Drinks</a>
+  </nav>
+</header>
+<section>
+  <h2>Our Snacks</h2>
+  <div class="menu-grid">
+    <div class="item"><img src="https://images.unsplash.com/photo-1550304952-9d1e3444f713?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y2x1YiUyMHNhbmR3aWNofGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600"><h3>Club Sandwich</h3><p>Grilled sandwich with cheese and veggies.</p></div>
+    <div class="item"><img src="https://images.unsplash.com/photo-1558303420-f814d8a590f5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fG11ZmZpbnN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600"><h3>Chocolate Muffin</h3><p>Soft and sweet muffin with rich chocolate flavor.</p></div>
+    <div class="item"><img src="https://images.unsplash.com/photo-1600521853186-93b88b3a07b0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGNyb3NzaWFudHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600"><h3>Butter Croissant</h3><p>Freshly baked and perfectly flaky croissants.</p></div>
+  </div>
+  <a href="index.html#menu" class="back">← Back to Menu</a>
+</section>
+<footer><p>© 2025 Café Vibe | Designed with ❤️ by Mahee</p></footer>
+</body>
+</html>
